@@ -39,14 +39,12 @@ jobs:
           cp app/build/outputs/apk/release/app-release-unsigned.apk AdvancedVoiceControl-unsigned.apk
           sha256sum AdvancedVoiceControl-unsigned.apk
 
-      - name: Stage the APK for pickup
-        run: |
-          set -euo pipefail
-          git config user.name "Sofian X Power"
-          git config user.email "sofianmojtabi-cmyk@users.noreply.github.com"
-          git checkout --orphan pickup
-          git rm -rf --cached . >/dev/null 2>&1 || true
-          cp AdvancedVoiceControl-unsigned.apk .
-          git add -f AdvancedVoiceControl-unsigned.apk
-          git commit -m "APK for pickup" || true
-          git push -f origin pickup
+      - name: Publish the APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Advanced Voice Control build ${{ github.run_number }}
+          body: |
+            First builds of Sofian X Power's own app. Install on Android 11 or newer.
+          files: AdvancedVoiceControl-unsigned.apk
+          make_latest: true
