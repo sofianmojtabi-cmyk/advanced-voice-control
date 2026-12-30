@@ -25,24 +25,6 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: Icon
-        run: |
-          set -euo pipefail
-          RES=app/src/main/res
-          if ! command -v convert >/dev/null 2>&1; then echo "no ImageMagick"; exit 0; fi
-          convert -size 1024x1024 xc:none -fill '#0A0E17' -draw 'roundrectangle 0,0,1023,1023,225,225' \
-            -fill none -stroke '#1B2A4A' -strokewidth 16 -draw 'circle 512,512 512,90' \
-            -fill '#2F6BFF' -stroke none \
-            -draw 'roundrectangle 277,412,347,612,32,32' \
-            -draw 'roundrectangle 377,312,447,712,32,32' \
-            -draw 'roundrectangle 477,232,547,792,32,32' \
-            -draw 'roundrectangle 577,312,647,712,32,32' \
-            -draw 'roundrectangle 677,412,747,612,32,32' /tmp/master.png
-          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            k="${d%%:*}"; s="${d##*:}"
-            convert /tmp/master.png -resize "${s}x${s}" "$RES/mipmap-$k/ic_launcher.png"
-          done
-
       - name: Android SDK
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
