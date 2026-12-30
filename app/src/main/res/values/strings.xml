@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Advanced Voice Control</string>
+    <string name="service_label">التحكم الصوتي المتقدم</string>
+    <string name="service_description">يخلي التطبيق يقرا الشاشة ويضغط ويكتب ويسكرول فاش تطلب منو، باش ينفذ الأوامر اللي كتقولها.</string>
+    <string name="command_hint">كتب الأمر هنا</string>
+    <string name="run">نفّذ</string>
+    <string name="talk">تكلم</string>
+    <string name="enable_service">شغّل خدمة التحكم</string>
+    <string name="settings">الإعدادات</string>
+    <string name="ready">الخدمة خدامة. كتب الأمر ولا دق على تكلم.</string>
+    <string name="need_service">خدمة التحكم مطفية. دق على شغّل خدمة التحكم، ومن إعدادات الوصول فعّل التحكم الصوتي المتقدم.</string>
+    <string name="ask_first">كتب ليا الأمر الأول.</string>
+    <string name="speak_now">تكلم دابا</string>
+    <string name="no_speech_engine">ما لقيتش محرك التعرف على الصوت فالتليفون.</string>
+    <string name="gemini_key">مفتاح Gemini (اختياري)</string>
+    <string name="gemini_hint">لصق المفتاح هنا باش يفهم الجمل الطويلة</string>
+    <string name="save">سجّل</string>
+    <string name="cancel">إلغاء</string>
+    <string name="key_saved">تسجل المفتاح.</string>
+    <string name="settings_title">الإعدادات</string>
+</resources>
